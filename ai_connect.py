@@ -1,5 +1,5 @@
 """
-ai_connect.py — provider configs and LLM factory for InkTutor.
+ai_connect.py — provider configs and LLM factory for Harmony Tutor.
 
 Supported providers:
   AnthropicConfig   — Claude via Anthropic API

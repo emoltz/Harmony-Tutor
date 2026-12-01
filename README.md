@@ -1,4 +1,4 @@
-# InkTutor
+# Harmony Tutor
 
 An AI math tutor for 6th graders. A smart pen captures handwriting, AI watches the work in real time, and speaks Socratic feedback through audio.
 

@@ -1,60 +1,91 @@
-"""Tests for pen_host.parse_dot()."""
+"""Tests for pen_host's Neo V2 packet framing and dot decoding."""
 
+import json
 import struct
 
+import pytest
+
 import pen_host
+from pen_host import PK_DLE, PK_ETX, PK_STX, PenProtocol, _build, _escape, _unescape
 
 
-def _make_packet(x: int, y: int, pressure: int) -> bytearray:
-    """Build a minimal 12-byte Neo dot packet."""
-    data = bytearray(12)
-    struct.pack_into(">I", data, 0, x)  # bytes 0-3
-    struct.pack_into(">I", data, 4, y)  # bytes 4-7
-    struct.pack_into(">H", data, 8, pressure)  # bytes 8-9
-    # bytes 10-11 unused (not read by parse_dot)
-    return data
+def _dot_payload(pressure: int, xi: int, yi: int, xf: int = 0, yf: int = 0) -> bytes:
+    """Build an ONLINE_NEW_PEN_DOT_EVENT payload (count, tdelta, p, x, y, xf, yf)."""
+    return bytes([1, 0]) + struct.pack("<HHH", pressure, xi, yi) + bytes([xf, yf])
 
 
-class TestParseDot:
-    def test_valid_packet_returns_dict(self):
-        result = pen_host.parse_dot(_make_packet(500, 300, 1024))
-        assert result is not None
-        assert isinstance(result, dict)
+@pytest.fixture
+def proto(tmp_path, monkeypatch):
+    monkeypatch.setattr(pen_host, "STROKE_FILE", tmp_path / "strokes.jsonl")
+    return PenProtocol()
 
-    def test_x_y_pressure_decoded_correctly(self):
-        result = pen_host.parse_dot(_make_packet(1234, 5678, 999))
-        assert result["x"] == 1234
-        assert result["y"] == 5678
-        assert result["pressure"] == 999
 
-    def test_type_is_always_dot(self):
-        result = pen_host.parse_dot(_make_packet(0, 0, 0))
-        assert result["type"] == "dot"
+def _written(tmp_path):
+    path = tmp_path / "strokes.jsonl"
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text().splitlines()]
 
-    def test_ts_is_a_float(self):
-        result = pen_host.parse_dot(_make_packet(10, 20, 30))
-        assert isinstance(result["ts"], float)
 
-    def test_short_packet_returns_none(self):
-        assert pen_host.parse_dot(bytearray(11)) is None
+# ── Framing ──────────────────────────────────────────────────────────────────
 
-    def test_empty_packet_returns_none(self):
-        assert pen_host.parse_dot(bytearray()) is None
 
-    def test_exactly_12_bytes_is_valid(self):
-        assert pen_host.parse_dot(bytearray(12)) is not None
+class TestFraming:
+    def test_escape_roundtrip_with_reserved_bytes(self):
+        data = bytes([0x01, PK_STX, PK_ETX, PK_DLE, 0xFF])
+        escaped = _escape(data)
+        assert PK_STX not in escaped and PK_ETX not in escaped
+        assert _unescape(escaped) == data
 
-    def test_longer_packet_is_valid(self):
-        assert pen_host.parse_dot(bytearray(20)) is not None
+    def test_plain_bytes_unchanged(self):
+        assert _escape(b"\x01\x02\x03") == b"\x01\x02\x03"
 
-    def test_zero_values(self):
-        result = pen_host.parse_dot(_make_packet(0, 0, 0))
-        assert result["x"] == 0
-        assert result["y"] == 0
-        assert result["pressure"] == 0
+    def test_build_wraps_cmd_length_payload(self):
+        packet = _build(0x11, b"\x05")
+        assert packet[0] == PK_STX and packet[-1] == PK_ETX
+        assert _unescape(packet[1:-1]) == bytes([0x11]) + struct.pack("<H", 1) + b"\x05"
 
-    def test_max_values(self):
-        result = pen_host.parse_dot(_make_packet(0xFFFFFFFF, 0xFFFFFFFF, 0xFFFF))
-        assert result["x"] == 0xFFFFFFFF
-        assert result["y"] == 0xFFFFFFFF
-        assert result["pressure"] == 0xFFFF
+
+# ── Dot decoding ─────────────────────────────────────────────────────────────
+
+
+class TestHandleDot:
+    def test_decodes_pressure_and_coordinates(self, proto, tmp_path):
+        proto._handle_dot(_dot_payload(pressure=999, xi=12, yi=34, xf=50, yf=25))
+        (dot,) = _written(tmp_path)
+        assert dot["pressure"] == 999
+        assert dot["x"] == pytest.approx(12.50)
+        assert dot["y"] == pytest.approx(34.25)
+        assert dot["type"] == "dot"
+        assert isinstance(dot["ts"], float)
+
+    def test_max_values(self, proto, tmp_path):
+        proto._handle_dot(_dot_payload(0xFFFF, 0xFFFF, 0xFFFF, 99, 99))
+        (dot,) = _written(tmp_path)
+        assert dot["pressure"] == 0xFFFF
+        assert dot["x"] == pytest.approx(0xFFFF + 0.99)
+
+    def test_short_payload_ignored(self, proto, tmp_path):
+        proto._handle_dot(bytes(9))
+        assert _written(tmp_path) == []
+
+
+# ── Notification stream → dispatch ───────────────────────────────────────────
+
+
+class TestNotifyStream:
+    def test_dot_event_split_across_notifications(self, proto, tmp_path):
+        packet = _build(pen_host.EVT_NEW_DOT, _dot_payload(500, 1, 2))
+        proto.on_notify(None, bytearray(packet[:4]))
+        assert _written(tmp_path) == []  # incomplete — waits for ETX
+        proto.on_notify(None, bytearray(packet[4:]))
+        assert len(_written(tmp_path)) == 1
+
+    def test_garbage_before_stx_is_skipped(self, proto, tmp_path):
+        packet = _build(pen_host.EVT_DOT, _dot_payload(1, 2, 3))
+        proto.on_notify(None, bytearray(b"\x00\x42" + packet))
+        assert len(_written(tmp_path)) == 1
+
+    def test_version_response_queues_settings_request(self, proto):
+        proto.on_notify(None, bytearray(_build(pen_host.RSP_VERSION)))
+        assert proto._writes.get_nowait() == _build(pen_host.CMD_SETTING_INFO_REQUEST)

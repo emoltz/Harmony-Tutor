@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-@main struct InkTutorApp: App {
+@main struct HarmonyTutorApp: App {
     let container: ModelContainer
 
     init() {

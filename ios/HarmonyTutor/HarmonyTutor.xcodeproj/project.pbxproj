@@ -7,13 +7,13 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		000000000000000000000120 /* ink-tutor-ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ink-tutor-ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000120 /* HarmonyTutor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "HarmonyTutor.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		000000000000000000000010 /* ink-tutor-ios */ = {
+		000000000000000000000010 /* HarmonyTutor */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "ink-tutor-ios";
+			path = "HarmonyTutor";
 			sourceTree = "<group>";
 		};
 		EE4B4FB72FE44EB700BBDA42 /* sample-data */ = {
@@ -36,7 +36,7 @@
 			isa = PBXGroup;
 			children = (
 				EE4B4FB72FE44EB700BBDA42 /* sample-data */,
-				000000000000000000000010 /* ink-tutor-ios */,
+				000000000000000000000010 /* HarmonyTutor */,
 				000000000000000000000020 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -44,7 +44,7 @@
 		000000000000000000000020 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				000000000000000000000120 /* ink-tutor-ios.app */,
+				000000000000000000000120 /* HarmonyTutor.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -52,9 +52,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		000000000000000100000000 /* ink-tutor-ios */ = {
+		000000000000000100000000 /* HarmonyTutor */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 000000000000000110000000 /* Build configuration list for PBXNativeTarget "ink-tutor-ios" */;
+			buildConfigurationList = 000000000000000110000000 /* Build configuration list for PBXNativeTarget "HarmonyTutor" */;
 			buildPhases = (
 				000000000000000120000000 /* Sources */,
 				000000000000000130000000 /* Frameworks */,
@@ -63,12 +63,12 @@
 			buildRules = (
 			);
 			fileSystemSynchronizedGroups = (
-				000000000000000000000010 /* ink-tutor-ios */,
+				000000000000000000000010 /* HarmonyTutor */,
 				EE4B4FB72FE44EB700BBDA42 /* sample-data */,
 			);
-			name = "ink-tutor-ios";
-			productName = MyApp;
-			productReference = 000000000000000000000120 /* ink-tutor-ios.app */;
+			name = "HarmonyTutor";
+			productName = HarmonyTutor;
+			productReference = 000000000000000000000120 /* HarmonyTutor.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -86,7 +86,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 000000000000000010000000 /* Build configuration list for PBXProject "ink-tutor-ios" */;
+			buildConfigurationList = 000000000000000010000000 /* Build configuration list for PBXProject "HarmonyTutor" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -100,7 +100,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				000000000000000100000000 /* ink-tutor-ios */,
+				000000000000000100000000 /* HarmonyTutor */,
 			);
 		};
 /* End PBXProject section */
@@ -122,7 +122,7 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		000000000000000011000000 /* Debug configuration for PBXProject "ink-tutor-ios" */ = {
+		000000000000000011000000 /* Debug configuration for PBXProject "HarmonyTutor" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -192,7 +192,7 @@
 			};
 			name = Debug;
 		};
-		000000000000000012000000 /* Release configuration for PBXProject "ink-tutor-ios" */ = {
+		000000000000000012000000 /* Release configuration for PBXProject "HarmonyTutor" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -254,7 +254,7 @@
 			};
 			name = Release;
 		};
-		000000000000000111000000 /* Debug configuration for PBXNativeTarget "ink-tutor-ios" */ = {
+		000000000000000111000000 /* Debug configuration for PBXNativeTarget "HarmonyTutor" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -275,6 +275,7 @@
 				ENABLE_RESOURCE_ACCESS_USB = NO;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Harmony Tutor";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -306,7 +307,7 @@
 			};
 			name = Debug;
 		};
-		000000000000000112000000 /* Release configuration for PBXNativeTarget "ink-tutor-ios" */ = {
+		000000000000000112000000 /* Release configuration for PBXNativeTarget "HarmonyTutor" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -327,6 +328,7 @@
 				ENABLE_RESOURCE_ACCESS_USB = NO;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Harmony Tutor";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -361,19 +363,19 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		000000000000000010000000 /* Build configuration list for PBXProject "ink-tutor-ios" */ = {
+		000000000000000010000000 /* Build configuration list for PBXProject "HarmonyTutor" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				000000000000000011000000 /* Debug configuration for PBXProject "ink-tutor-ios" */,
-				000000000000000012000000 /* Release configuration for PBXProject "ink-tutor-ios" */,
+				000000000000000011000000 /* Debug configuration for PBXProject "HarmonyTutor" */,
+				000000000000000012000000 /* Release configuration for PBXProject "HarmonyTutor" */,
 			);
 			defaultConfigurationName = Release;
 		};
-		000000000000000110000000 /* Build configuration list for PBXNativeTarget "ink-tutor-ios" */ = {
+		000000000000000110000000 /* Build configuration list for PBXNativeTarget "HarmonyTutor" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				000000000000000111000000 /* Debug configuration for PBXNativeTarget "ink-tutor-ios" */,
-				000000000000000112000000 /* Release configuration for PBXNativeTarget "ink-tutor-ios" */,
+				000000000000000111000000 /* Debug configuration for PBXNativeTarget "HarmonyTutor" */,
+				000000000000000112000000 /* Release configuration for PBXNativeTarget "HarmonyTutor" */,
 			);
 			defaultConfigurationName = Release;
 		};
