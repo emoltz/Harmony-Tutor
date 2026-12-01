@@ -57,17 +57,18 @@ inktutor/
 │   ├── platformio.ini          board: esp32doit-devkit-v1, 20 Hz BLE notify
 │   └── src/main.cpp            BMI270 IMU + FSR → JSON over BLE
 └── ios/
-    └── ink-tutor-ios/          SwiftUI iPad app (Xcode project)
-        ├── InkTutorApp.swift   app entry point, SwiftData container
+    └── ink-tutor-ios/          SwiftUI iPad app "Harmony Tutor" (Xcode project)
+        ├── sample-data/        sample worksheet PDF + skills.json (bundled)
         └── ink-tutor-ios/
-            ├── InkTutorApp.swift
+            ├── HarmonyTutorApp.swift   app entry point, SwiftData container, seeds sample sheet
+            ├── APIClient.swift         POST /worksheet client + SkillGraph models
             ├── Models/
+            │   └── Sheet.swift         @Model: title, createdAt, drawingData, pdfData
             └── Views/
                 ├── HomeView.swift          grid of Sheet cards, create/delete
                 ├── CanvasEditor.swift      PDF background + PencilKit overlay, toolbar
                 ├── CanvasView.swift        UIViewRepresentable wrapping PKCanvasView
-                ├── PDFBackgroundView.swift renders PDF page as canvas background
-                └── Sheet.swift             @Model: title, createdAt, drawingData, pdfData
+                └── PDFBackgroundView.swift renders PDF page as canvas background
 ```
 
 ## Running the Project
@@ -324,7 +325,7 @@ pio device monitor   # view JSON output at 115200 baud
 
 The host-side BLE listener (`pen_host.py`) will need to be adapted to read from this characteristic UUID instead of the Ncode pen's UUIDs.
 
-## iOS App (iPad)
+## iOS App (iPad) — "Harmony Tutor"
 
 The `ios/` directory contains a SwiftUI iPad app — the v1 student-facing interface. It replaces the original "no screen" design with an iPad canvas where students work on imported worksheets using Apple Pencil.
 

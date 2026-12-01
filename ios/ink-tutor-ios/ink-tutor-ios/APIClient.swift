@@ -1,5 +1,5 @@
 //  APIClient.swift
-//  Thin client for the InkTutor FastAPI backend (LAN, port 8000).
+//  Thin client for the Harmony Tutor FastAPI backend (LAN, port 8000).
 //
 //  Backend must be reachable from the iPad — use the Mac's LAN IP, not
 //  localhost (the iPad is not the container host). Plaintext HTTP needs an
