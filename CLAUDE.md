@@ -1,4 +1,4 @@
-# InkTutor — CLAUDE.md
+# Harmony Tutor — CLAUDE.md
 
 AI math tutor for 6th graders. Smart pen captures strokes on Ncode paper,
 AI watches the work in real time, speaks feedback through audio. No screen.

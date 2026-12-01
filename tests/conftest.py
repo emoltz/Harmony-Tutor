@@ -1,5 +1,5 @@
 """
-Shared fixtures and import-time patches for the InkTutor test suite.
+Shared fixtures and import-time patches for the Harmony Tutor test suite.
 """
 
 import sys

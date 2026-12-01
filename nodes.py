@@ -1,5 +1,5 @@
 """
-nodes.py — AI pipeline node definitions for InkTutor.
+nodes.py — AI pipeline node definitions for Harmony Tutor.
 
 Defines the system prompts and graph wiring for the two-node pipeline:
   1. analyze — image analysis of student handwriting (vision model)

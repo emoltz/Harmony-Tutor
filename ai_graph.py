@@ -1,5 +1,5 @@
 """
-ai_graph.py — LangGraph integration layer for InkTutor.
+ai_graph.py — LangGraph integration layer for Harmony Tutor.
 
 Builds on ai_connect.py's provider configs and LLM factory to create
 multi-node graphs where each node can use a different model, system prompt,
