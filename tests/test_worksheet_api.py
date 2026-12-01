@@ -3,11 +3,13 @@ import json
 from fastapi.testclient import TestClient
 
 from api.main import app
-from api.routers import worksheet
+from api.routers import worksheet as worksheet_router
+from api.services.worksheet.models import SkillGraph, SkillNode
+from api.services.worksheet.pipeline import parse_skill_graph
 
 
 def test_parse_skill_graph_drops_bad_edges():
-    graph = worksheet.parse_skill_graph(
+    graph = parse_skill_graph(
         "```json\n"
         + json.dumps(
             {
@@ -31,13 +33,12 @@ def test_worksheet_requires_pdf():
 
 
 def test_worksheet_returns_skill_graph(monkeypatch):
-    monkeypatch.setattr(worksheet, "render_pdf", lambda _: "image")
+    # The router imports these names directly, so patch them on the router module.
+    monkeypatch.setattr(worksheet_router, "render_pdf", lambda _: "image")
     monkeypatch.setattr(
-        worksheet,
+        worksheet_router,
         "describe_skills",
-        lambda _: worksheet.SkillGraph(
-            nodes=[worksheet.SkillNode(id="fractions", label="Fractions")], edges=[]
-        ),
+        lambda _: SkillGraph(nodes=[SkillNode(id="fractions", label="Fractions")], edges=[]),
     )
 
     response = TestClient(app).post("/worksheet", content=b"%PDF-1.7")
